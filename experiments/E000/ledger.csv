@@ -1,0 +1,5 @@
+transaction_id,payer,recipient,amount_usd,event
+T001,User,Application,100,payment
+T002,Application,Operator,20,payment
+T003,Application,Network,5,payment
+T004,Application,User,10,refund

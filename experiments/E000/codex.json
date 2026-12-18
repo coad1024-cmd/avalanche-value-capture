@@ -1,0 +1,79 @@
+{
+  "experiment_id": "E000",
+  "currency": "USD",
+  "definitions": {
+    "gross_paid": "Sum of outgoing transfers, including refunds",
+    "gross_received": "Sum of incoming transfers, including refunds",
+    "signed_net_flow": "Gross received minus gross paid",
+    "net_expenditure": "Positive part of gross paid minus gross received",
+    "net_receipts": "Positive part of gross received minus gross paid",
+    "original_user_payment": "Initial payment from User to Application",
+    "gross_transfers": "Sum of all transfer amounts, counting each row once"
+  },
+  "observed_transaction_ids": ["T001", "T002", "T003", "T004"],
+  "totals_usd": {
+    "original_user_payment": 100,
+    "non_refund_transfers": 125,
+    "refunds": 10,
+    "gross_transfers": 135
+  },
+  "total_transaction_ids": {
+    "original_user_payment": ["T001"],
+    "non_refund_transfers": ["T001", "T002", "T003"],
+    "refunds": ["T004"],
+    "gross_transfers": ["T001", "T002", "T003", "T004"]
+  },
+  "actors": {
+    "User": {
+      "gross_paid_usd": 100, "gross_received_usd": 10,
+      "net_expenditure_usd": 90, "net_receipts_usd": 0, "signed_net_flow_usd": -90,
+      "transaction_ids": ["T001", "T004"]
+    },
+    "Application": {
+      "gross_paid_usd": 35, "gross_received_usd": 100,
+      "net_expenditure_usd": 0, "net_receipts_usd": 65, "signed_net_flow_usd": 65,
+      "transaction_ids": ["T001", "T002", "T003", "T004"]
+    },
+    "Operator": {
+      "gross_paid_usd": 0, "gross_received_usd": 20,
+      "net_expenditure_usd": 0, "net_receipts_usd": 20, "signed_net_flow_usd": 20,
+      "transaction_ids": ["T002"]
+    },
+    "Network": {
+      "gross_paid_usd": 0, "gross_received_usd": 5,
+      "net_expenditure_usd": 0, "net_receipts_usd": 5, "signed_net_flow_usd": 5,
+      "transaction_ids": ["T003"]
+    }
+  },
+  "recipients": [
+    {"actor": "Application", "role": "Intermediary and final recipient of retained amount", "amount_usd": 65, "transaction_ids": ["T001", "T002", "T003", "T004"]},
+    {"actor": "Operator", "role": "Final recipient within ledger", "amount_usd": 20, "transaction_ids": ["T002"]},
+    {"actor": "Network", "role": "Final recipient within ledger", "amount_usd": 5, "transaction_ids": ["T003"]},
+    {"actor": "User", "role": "Refund recipient", "amount_usd": 10, "transaction_ids": ["T004"]}
+  ],
+  "network_capture": {
+    "amount_usd": 5,
+    "definition": "Net receipts of Network within the ledger",
+    "transaction_ids": ["T003"],
+    "outflow_check_transaction_ids": ["T001", "T002", "T003", "T004"]
+  },
+  "reconciliation": {
+    "total_paid_usd": 135,
+    "total_received_usd": 135,
+    "signed_net_flow_sum_usd": 0,
+    "user_net_expenditure_usd": 90,
+    "other_actors_net_receipts_usd": 90,
+    "discrepancy_usd": 0,
+    "transaction_ids": ["T001", "T002", "T003", "T004"]
+  },
+  "assumptions": [
+    {"statement": "Group the payouts and refund with the customer payment for this exercise.", "transaction_ids": ["T001", "T002", "T003", "T004"]}
+  ],
+  "limits": [
+    {"statement": "The ledger cannot establish whether specific dollars from the original payment funded the other transfers.", "transaction_ids": ["T001", "T002", "T003", "T004"]},
+    {"statement": "Production costs, profits, value added, and willingness to pay are undetermined.", "transaction_ids": ["T001", "T002", "T003", "T004"]},
+    {"statement": "Any onward distribution or burn of Network receipts is undetermined.", "transaction_ids": ["T003"]}
+  ],
+  "estimates": [],
+  "hypotheses": []
+}

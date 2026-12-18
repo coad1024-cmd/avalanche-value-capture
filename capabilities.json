@@ -1,0 +1,312 @@
+{
+  "audit_date": "2026-12-12",
+  "workspace": {
+    "path": "/home/hash/Hub/Projects/avalanche-value-capture",
+    "git_root": null,
+    "project_agents_md": false,
+    "project_skills": false
+  },
+  "host": {
+    "os": "Fedora Asahi Remix 43",
+    "architecture": "aarch64",
+    "page_size_bytes": 16384,
+    "logical_cpus": 8,
+    "ram_gib_approx": 7.3,
+    "disk_free_gib_approx": 16,
+    "ram_available_gib_approx": 1.4,
+    "swap_gib_approx": 15
+  },
+  "utilities": {
+    "bash": true,
+    "python": true,
+    "python3": true,
+    "uv": true,
+    "node": true,
+    "npm": true,
+    "npx": true,
+    "git": true,
+    "gh": true,
+    "rg": true,
+    "jq": true,
+    "tmux": true,
+    "docker": true,
+    "podman": true,
+    "nc": true,
+    "bwrap": true,
+    "sysml": true,
+    "nlm": true,
+    "headroom": true,
+    "rea": true,
+    "R": false,
+    "julia": false,
+    "sqlite3": false,
+    "pandoc": false,
+    "duckdb": false,
+    "psql": false,
+    "gcloud": false
+  },
+  "runtimes": {
+    "python": "3.13.12",
+    "node": "22.23.4",
+    "uv": "0.11.27",
+    "git": "2.56.0",
+    "gemini_cli": "0.47.0"
+  },
+  "scientific_python": {
+    "evidence": "installed distribution metadata in active Python; null means absent in this interpreter",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "3.0.2",
+      "polars": "1.40.1",
+      "pyarrow": "25.0.1",
+      "duckdb": "1.5.5",
+      "scipy": "1.17.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.10.8",
+      "networkx": "3.6.1",
+      "pytest": "9.0.3",
+      "jax": "0.9.2",
+      "cadCAD": "0.5.3",
+      "radCAD": "0.13.0",
+      "openai": "2.36.0",
+      "google-genai": "2.0.1",
+      "jupyterlab": null,
+      "pymc": null
+    }
+  },
+  "agents": {
+    "codex_cli": {
+      "version": "0.177.4",
+      "path": "/home/hash/.local/bin/codex",
+      "auth": "ChatGPT login reported",
+      "interactive": "codex",
+      "headless": "codex exec",
+      "headless_output": "JSONL with --json",
+      "schema_flag": "--output-schema",
+      "stateful_interface": "codex app-server",
+      "mcp_config": "~/.codex/config.toml",
+      "mcp": {
+        "headroom": "stdio",
+        "rea": "stdio",
+        "notebooklm": "stdio",
+        "context7": "http"
+      },
+      "mcp_status": "listed by CLI on December 14; stdio launchers resolved on December 12; individual handshake untested"
+    },
+    "agy_cli": {
+      "version": "1.5.30",
+      "path": "/home/hash/.local/bin/agy",
+      "auth": "headless model response observed",
+      "interactive": "agy",
+      "headless": "agy --print",
+      "headless_output": [
+        "text",
+        "json",
+        "stream-json"
+      ],
+      "schema_flag": "--json-schema",
+      "stateful_interface": "agy acp (stdio JSON-RPC)",
+      "mcp_config": "~/.gemini/config/mcp_config.json",
+      "mcp": {
+        "github-mcp-server": "stdio",
+        "headroom": "stdio",
+        "hf-hub": "stdio",
+        "rea": "stdio"
+      },
+      "mcp_status": "listed by CLI on December 14; stdio launchers resolved on December 12; individual handshake untested",
+      "enabled_plugins": [
+        "chrome-devtools-plugin",
+        "firebase",
+        "google-antigravity-sdk",
+        "modern-web-guidance-plugin",
+        "quota-monitor",
+        "science"
+      ],
+      "listed_custom_agents": [
+        "firestore-rules-author"
+      ]
+    },
+    "current_codex_session": {
+      "mcp_namespaces": [
+        "mcp__context7",
+        "mcp__headroom",
+        "mcp__notebooklm",
+        "mcp__rea",
+        "mcp__codex_tui",
+        "mcp__codex_apps__automations",
+        "mcp__codex_apps__chatgpt_space",
+        "mcp__codex_apps__codex_document_control",
+        "mcp__codex_apps__github",
+        "mcp__codex_apps__hotline",
+        "mcp__codex_apps__pets",
+        "mcp__codex_apps__plugin_management",
+        "mcp__codex_apps__safety_settings",
+        "mcp__codex_apps__sites",
+        "mcp__codex_apps__video_understanding"
+      ],
+      "native_tools": [
+        "shell",
+        "filesystem",
+        "patch",
+        "web search",
+        "arXiv full-text literature search",
+        "image generation",
+        "subagents"
+      ],
+      "dedicated_arxiv_mcp": false
+    }
+  },
+  "skill_inventory": {
+    "~/.agents/skills": [
+      "inbox-assistant",
+      "last30days",
+      "reverse-engineer-anything",
+      "slack-assistant",
+      "solana-core",
+      "solana-dev",
+      "solana-opportunity-research"
+    ],
+    "~/.codex/skills/.system": [
+      "create-statusline",
+      "imagegen",
+      "match-settings-to-the-task",
+      "openai-docs",
+      "review-agent",
+      "skill-creator",
+      "skill-installer"
+    ],
+    "~/.gemini/skills": [
+      "book-study-companion",
+      "context7-mcp",
+      "opensysml-analysis-engines",
+      "opensysml-checking",
+      "opensysml-cli",
+      "opensysml-convert-rdf",
+      "opensysml-documents",
+      "opensysml-drawio",
+      "opensysml-go",
+      "opensysml-install",
+      "opensysml-java",
+      "opensysml-julia",
+      "opensysml-jupyter",
+      "opensysml-lsp",
+      "opensysml-matlab",
+      "opensysml-mcp",
+      "opensysml-migrate-v1",
+      "opensysml-modeling-best-practices",
+      "opensysml-node",
+      "opensysml-python",
+      "opensysml-repl",
+      "opensysml-rust",
+      "opensysml-service",
+      "opensysml-sysml-authoring",
+      "opensysml-troubleshooting",
+      "opensysml-wasm",
+      "solana-core",
+      "solana-dev",
+      "solana-opportunity-research",
+      "solana-vulnerability-scanner"
+    ],
+    "~/.gemini/config/skills": [
+      "adversarial-review-adjudication",
+      "bcrg-grill-adversary",
+      "bcrg-systems-engineering",
+      "behavioral-parameter-audit",
+      "better-writing",
+      "book-study-companion",
+      "defillama-economics",
+      "diagram-generator",
+      "ipykernel-repl",
+      "macro-economics",
+      "reverse-engineer-anything",
+      "solana-core",
+      "solana-dev",
+      "solana-opportunity-research",
+      "solana-vulnerability-scanner",
+      "symbolic-math",
+      "tokenomic-research-scout"
+    ],
+    "~/.gemini/antigravity-cli/skills": []
+  },
+  "sharing": {
+    "instructions": "AGENTS.md",
+    "skills": ".agents/skills/<name>/SKILL.md",
+    "artifacts": "ordinary files in a shared working directory",
+    "architecture_selected": false
+  },
+  "probes": {
+    "codex": {
+      "exit_code": 0,
+      "json_records": 4,
+      "scratch_repo_agents_md": "pass",
+      "user_config": "ignored for smoke test",
+      "skill_invocation": "not tested",
+      "version": "0.177.3"
+    },
+    "agy": {
+      "exit_code": 0,
+      "json_records": 1,
+      "scratch_repo_agents_md": "pass",
+      "scratch_repo_skill_slash_invocation": "pass",
+      "version": "1.5.29"
+    },
+    "gh_auth_status": "pass",
+    "out_of_scope": [
+      "filesystem and network enforcement",
+      "protocol handshakes",
+      "connector permissions",
+      "remote runtimes",
+      "scientific import and workload tests"
+    ],
+    "date": "2026-12-12",
+    "refresh": {
+      "date": "2026-12-14",
+      "codex": {
+        "version": "0.177.4",
+        "git_root": false,
+        "exit_code": 0,
+        "json_records": 4,
+        "scratch_agents_md": "pass",
+        "user_config": "ignored"
+      },
+      "agy": {
+        "version": "1.5.30",
+        "git_root": {
+          "exit_code": 0,
+          "json_records": 1,
+          "scratch_agents_md": "pass"
+        },
+        "no_git_root": {
+          "exit_code": 0,
+          "json_records": 1,
+          "scratch_agents_md": "pass"
+        }
+      },
+      "context7_in_conversation": "returned documentation for both CLIs",
+      "scientific_imports_passed": [
+        "numpy",
+        "pandas",
+        "polars",
+        "pyarrow",
+        "duckdb",
+        "scipy",
+        "statsmodels",
+        "matplotlib",
+        "networkx",
+        "jax",
+        "cadCAD",
+        "radcad",
+        "pytest"
+      ]
+    }
+  },
+  "local_integration_helper_files": {
+    "telegram_assistant.py": true,
+    "discord_assistant.py": true,
+    "slack_assistant.py": true,
+    "hackmd_helper.py": true,
+    "inbox_assistant.py": true,
+    "twitter_assistant.py": true
+  },
+  "refreshed_date": "2026-12-14"
+}

@@ -1,0 +1,208 @@
+{
+  "experiment_id": "E000",
+  "currency": "USD",
+  "definitions": {
+    "epistemic_labels": {
+      "observation": "Value read directly from experiments/E000/ledger.csv.",
+      "derived_quantity": "Value calculated deterministically from cited ledger observations.",
+      "estimate": "Inferred value with uncertainty (none used in E000).",
+      "hypothesis": "Proposed claim for testing (none used in E000)."
+    },
+    "measures": {
+      "gross_paid_usd": "Sum of amount_usd where the actor is payer, including both payment and refund events.",
+      "gross_received_usd": "Sum of amount_usd where the actor is recipient, including both payment and refund events.",
+      "signed_net_flow_usd": "gross_received_usd - gross_paid_usd; positive indicates net inflow/retention, negative indicates net outflow/expenditure.",
+      "net_expenditure_usd": "max(0, gross_paid_usd - gross_received_usd).",
+      "net_receipts_usd": "max(0, gross_received_usd - gross_paid_usd).",
+      "original_user_payment": "Initial customer payment from User (T001), distinguished from subsequent distribution and refund rows.",
+      "non_refund_transfers": "Sum of amount_usd across all rows with event == 'payment'.",
+      "refunds": "Sum of amount_usd across all rows with event == 'refund'.",
+      "gross_transfers": "Sum of amount_usd across all rows in ledger.csv (non_refund_transfers + refunds).",
+      "network_capture": "Net receipts (net_receipts_usd) of the Network actor within the ledger."
+    }
+  },
+  "totals_usd": {
+    "original_user_payment": 100,
+    "non_refund_transfers": 125,
+    "refunds": 10,
+    "gross_transfers": 135,
+    "original_user_payment_transaction_ids": [
+      "T001"
+    ],
+    "non_refund_transaction_ids": [
+      "T001",
+      "T002",
+      "T003"
+    ],
+    "refund_transaction_ids": [
+      "T004"
+    ],
+    "total_transaction_ids": [
+      "T001",
+      "T002",
+      "T003",
+      "T004"
+    ],
+    "epistemic_status": "derived_quantity"
+  },
+  "actors": {
+    "User": {
+      "gross_paid_usd": 100,
+      "gross_received_usd": 10,
+      "net_expenditure_usd": 90,
+      "net_receipts_usd": 0,
+      "signed_net_flow_usd": -90,
+      "refund_received_usd": 10,
+      "transaction_ids": [
+        "T001",
+        "T004"
+      ],
+      "epistemic_status": "derived_quantity"
+    },
+    "Application": {
+      "gross_paid_usd": 35,
+      "gross_received_usd": 100,
+      "net_expenditure_usd": 0,
+      "net_receipts_usd": 65,
+      "signed_net_flow_usd": 65,
+      "refund_paid_usd": 10,
+      "transaction_ids": [
+        "T001",
+        "T002",
+        "T003",
+        "T004"
+      ],
+      "epistemic_status": "derived_quantity"
+    },
+    "Operator": {
+      "gross_paid_usd": 0,
+      "gross_received_usd": 20,
+      "net_expenditure_usd": 0,
+      "net_receipts_usd": 20,
+      "signed_net_flow_usd": 20,
+      "transaction_ids": [
+        "T002"
+      ],
+      "epistemic_status": "derived_quantity"
+    },
+    "Network": {
+      "gross_paid_usd": 0,
+      "gross_received_usd": 5,
+      "net_expenditure_usd": 0,
+      "net_receipts_usd": 5,
+      "signed_net_flow_usd": 5,
+      "transaction_ids": [
+        "T003"
+      ],
+      "epistemic_status": "derived_quantity"
+    }
+  },
+  "recipients": {
+    "intermediate": [
+      {
+        "actor": "Application",
+        "gross_received_usd": 100,
+        "redistributed_usd": 35,
+        "net_retained_usd": 65,
+        "incoming_transaction_ids": [
+          "T001"
+        ],
+        "outgoing_transaction_ids": [
+          "T002",
+          "T003",
+          "T004"
+        ]
+      }
+    ],
+    "final": [
+      {
+        "actor": "Application",
+        "net_receipts_usd": 65,
+        "transaction_ids": [
+          "T001",
+          "T002",
+          "T003",
+          "T004"
+        ]
+      },
+      {
+        "actor": "Operator",
+        "net_receipts_usd": 20,
+        "transaction_ids": [
+          "T002"
+        ]
+      },
+      {
+        "actor": "Network",
+        "net_receipts_usd": 5,
+        "transaction_ids": [
+          "T003"
+        ]
+      }
+    ],
+    "refund_recipient": {
+      "actor": "User",
+      "refund_received_usd": 10,
+      "transaction_ids": [
+        "T004"
+      ]
+    },
+    "path_assumption": "Application is assumed to receive the original 100 USD payment (T001) and fund the downstream transfers to Operator (T002, 20 USD), Network (T003, 5 USD), and the refund to User (T004, 10 USD) out of that receipt, retaining 65 USD."
+  },
+  "network_capture": {
+    "actor": "Network",
+    "amount_usd": 5,
+    "transaction_ids": [
+      "T003"
+    ],
+    "epistemic_status": "derived_quantity"
+  },
+  "reconciliation": {
+    "gross_incoming_vs_outgoing": {
+      "total_gross_paid_usd": 135,
+      "total_gross_received_usd": 135,
+      "discrepancy_usd": 0,
+      "transaction_ids": [
+        "T001",
+        "T002",
+        "T003",
+        "T004"
+      ]
+    },
+    "signed_net_flows": {
+      "sum_signed_net_flow_usd": 0,
+      "discrepancy_usd": 0,
+      "transaction_ids": [
+        "T001",
+        "T002",
+        "T003",
+        "T004"
+      ]
+    },
+    "net_user_payment_vs_retained": {
+      "net_user_payment_usd": 90,
+      "sum_other_actors_net_receipts_usd": 90,
+      "discrepancy_usd": 0,
+      "transaction_ids": [
+        "T001",
+        "T002",
+        "T003",
+        "T004"
+      ]
+    },
+    "explanation": "All totals reconcile with zero discrepancy because every ledger transfer is closed between the four actors. Gross transfers (135 USD) exceed the original user payment (100 USD) by 35 USD because downstream distributions (T002 + T003 = 25 USD) and the refund (T004 = 10 USD) are counted in gross transfer volume while redistributing part of T001."
+  },
+  "assumptions": [
+    "The four rows in experiments/E000/ledger.csv (T001-T004) are complete for this exercise and denominated in USD.",
+    "Application funds T002 (20 USD), T003 (5 USD), and T004 (10 USD) out of the 100 USD received in T001 rather than from external balances.",
+    "No unrecorded off-ledger fees, taxes, or reversals exist within the exercise scope."
+  ],
+  "limits": [
+    "Underlying goods, services, or blockspace purchased are not recorded, nor is the reason for the T004 refund.",
+    "Net receipts measure cash retention within the ledger rather than economic profit, as operating costs and off-ledger expenses are absent.",
+    "No timestamps or parent-transaction references exist in ledger.csv, so the causal sequence from T001 to T002-T004 is assumed rather than observed.",
+    "Ultimate disposition of Network (5 USD) and Operator (20 USD) receipts (e.g., fee burn, validator rewards, treasury, or operating expenses) is not observable from the ledger."
+  ],
+  "estimates_used": [],
+  "hypotheses_used": []
+}
